@@ -1,0 +1,188 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #111;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+.stat{
+  width: 150px;
+  overflow: auto;
+}
+/* ✅ HUD separado */
+#hud {
+  width: 100%;
+  height: 70px;
+  background: #1e1e1e;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  border-bottom: 2px solid #333;
+}
+
+/* ✅ El canvas solo ocupa lo que queda */
+#gameCanvas {
+  display: block;
+}
+
+/* Panel de armas */
+#weapon-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.weapon-slot {
+  width: 70px;
+  height: 50px;
+  background: #e2e2e3;
+  border: 2px solid #555;
+  border-radius: 8px;
+  display: flex;
+  background-image: url("/assets/weapons/emptyGun.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  --ammo: 0; /* empieza vacía */
+  --ammoColor: rgba(0, 255, 0, 0.45);
+}
+
+.weapon-slot img {
+  max-width: 100%;
+  max-height: 100%;
+}
+/* ✅ BARRA DE MUNICIÓN DIRECTA */
+.weapon-slot::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--ammo) * 100%);
+  background: var(--ammoColor);
+  transition: height 0.15s ease, background 0.15s ease;
+  pointer-events: none;
+}
+.weapon-slot.selected {
+  border: 3px solid #f04400ff;
+  box-shadow: 0 0 10px #f04400ff;
+  transform: scale(1.05);
+}
+
+.weapon-slot.pulse {
+  animation: selectPulse 0.25s ease;
+}
+
+@keyframes selectPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+#life-bar {
+  display: flex;
+  gap: 6px;
+}
+
+.heart {
+  width: 30px;
+  height: 30px;
+  background-image: url("/assets/heart.png"); /* TU PNG */
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.12s linear;
+
+}
+#game-over{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  background-color: #11111175;
+  display:none;
+}
+.container-game-over{
+  background-color: #1e1e1e;
+  width: fit-content;
+  height: fit-content;
+  padding-left: 90px;
+  padding-right: 90px;
+  padding-bottom: 30px;
+  padding-top: 30px;
+  border-radius: 12px;
+  display: flex;
+  gap: 21px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+
+}
+#reset-button{
+  width: 90px;
+  height: 40px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  background-color: #ecd610;
+  cursor: pointer;
+}
+#reset-button:hover{
+  background-color: #a39300;
+
+}
+#game-init{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  background-color: #11111175;
+}
+.container-game-init{
+  background-color: #1e1e1e;
+  width: fit-content;
+  height: fit-content;
+  padding: 40px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+.title-game-init{
+  margin-bottom: 30px;
+}
+#init-button{
+  width: 90px;
+  height: 40px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  background-color: #ecd610;
+  cursor: pointer;
+}
+#init-button:hover{
+  background-color: #a39300;
+
+}
+.info-gameOver{
+  display: flex;
+  gap: 35px;
+}

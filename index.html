@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Debugging</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+  <div id="game-over">
+    <div class="container-game-over">
+      <h2 class="title-game-over">¡Juego terminado!</h2>
+      <div class="info-gameOver">
+        <span class="your-record"></span>
+        <span class="your-rating"></span>
+      </div>
+      <button id="reset-button" title="reiniciar">Reiniciar</button>
+    </div>
+  </div>
+  <div id="game-init">
+    <div class="container-game-init">
+      <h2 class="title-game-init">Bienvenido a Debugging!, consigue armas, y asesina a los máximos bichos posibles,<br> antes
+        de que ellos lo hagan primero!!
+      </h2>
+      <button id="init-button" title="Jugar!!">iniciar</button>
+    </div>
+  </div>
+
+  <!-- ✅ HUD FUERA DEL CANVAS -->
+  <div id="hud">
+    <div id="life-bar"></div>
+     <div id="weapon-bar">
+      <!-- Aquí se mostrarán las armas equipadas -->
+      <div class="weapon-slot" id="weapon-0">
+      
+      </div>
+      <div class="weapon-slot" id="weapon-1">
+    
+      </div>
+      <div class="weapon-slot" id="weapon-2">
+
+      </div>
+    </div>
+    <div class="stat">☠️<span id="hud-enemies">0</span></div>
+  </div>
+  <!-- ✅ SOLO EL JUEGO -->
+  <canvas id="gameCanvas"></canvas>
+
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>
